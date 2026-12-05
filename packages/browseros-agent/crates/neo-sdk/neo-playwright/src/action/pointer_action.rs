@@ -1470,6 +1470,7 @@ fn unchanged(pressed_by: Option<OwnCase>) -> String {
         Some(OwnCase::Label) => "its own label",
         Some(OwnCase::Wrapper) => "its own wrapper",
         Some(OwnCase::Point) => "a clear point of it",
+        Some(OwnCase::Control) => "the control named for it",
     };
     format!("Clicking the checkbox did not change its state: {taken} took the press")
 }
@@ -1481,6 +1482,7 @@ fn own_line(press: &OwnPress) -> String {
     match press.case {
         OwnCase::Label => format!("  its own label takes the press: {markup}"),
         OwnCase::Wrapper => format!("  its own wrapper takes the press: {markup}"),
+        OwnCase::Control => format!("  the control named for it takes the press: {markup}"),
         OwnCase::Point => format!(
             "  a clear point of it takes the press: {}",
             press.position.map(cover::point_text).unwrap_or_default()
